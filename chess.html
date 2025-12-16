@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ludo Game</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #222;
+        font-family: Arial;
+    }
+
+    .board {
+        width: 600px;
+        height: 600px;
+        background: white;
+        display: grid;
+        grid-template-columns: repeat(15, 1fr);
+        grid-template-rows: repeat(15, 1fr);
+        border: 6px solid black;
+    }
+
+    .home {
+        border: 3px solid black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .r { background: #ff4b4b; }
+    .g { background: #3ddc3d; }
+    .b { background: #4da6ff; }
+    .y { background: #ffd74f; }
+
+    .path { border: 1px solid #aaa; }
+
+    .safe { background: #7affb1 !important; border: 2px solid black; }
+
+    .star {
+        font-size: 26px;
+        font-weight: bold;
+        text-align: center;
+        color: black;
+    }
+
+    .token {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid black;
+        position: relative;
+        cursor: pointer;
+    }
+
+    #dice {
+        width: 100px;
+        height: 100px;
+        margin-top: 20px;
+        font-size: 50px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: white;
+        cursor: pointer;
+        border: 5px solid black;
+    }
+
+    #turn {
+        margin-top: 12px;
+        color: white;
+        font-size: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div>
+    <div class="board" id="board"></div>
+    <div id="turn">Turn: 🔴 Red</div>
+    <div id="dice">🎲</div>
+</div>
+
+<script>
+
+    //REAL LUDO LAYOUT DATA
+
+
+const layout = [
+"RRRRRRRRRRRRRRR",
+"RYYYYYYYPPPPPR",
+"RYYYYYYYPPPPPR",
+"RYYYYYYYPPPPPR",
+"RYYYYYYYPPPPPR",
+"RYYYYYYYPPPPPR",
+"RYYYYYYYPPPPPR",
+"BBBBBBBBBBBBBBB",
+"BBBBBBBBBBBBBBB",
+"GPPPPPGGGGGGGGG",
+"GPPPPPGGGGGGGGG",
+"GPPPPPGGGGGGGGG",
+"GPPPPPGGGGGGGGG",
+"GPPPPPGGGGGGGGG",
+"GPPPPPGGGGGGGGG"
+];
+
+const board = document.getElementById("board");
+const dice = document.getElementById("dice");
+const turnTxt = document.getElementById("turn");
+
+let turn = 0;
+let diceValue = 0;
+
+const playerIcons = ["🔴 Red", "🔵 Blue", "🟢 Green", "🟡 Yellow"];
+const tokenColors = ["red","blue","green","yellow"];
+const startIndex = [1,13,181,193];
+
+let cells = [];
+let tokens = [];
+
+// Generate Cells
+for (let r=0; r<15; r++){
+    for (let c=0; c<15; c++){
+        const div = document.createElement("div");
+        
+        if(layout[r][c] === "R") div.classList.add("home","r");
+        else if(layout[r][c] === "G") div.classList.add("home","g");
+        else if(layout[r][c] === "B") div.classList.add("home","b");
+        else if(layout[r][c] === "Y") div.classList.add("home","y");
+        else if(layout[r][c] === "P") div.classList.add("path");
+        else div.classList.add("path");
+
+        board.appendChild(div);
+        cells.push(div);
+    }
+}
+
+
+    //TOKEN CREATION
+
+
+function createToken(color, pos){
+    let t = document.createElement("div");
+    t.className = "token";
+    t.style.background = color;
+    t.dataset.color = color;
+    t.dataset.pos = pos;
+    
+    t.onclick = () => moveToken(t);
+
+    cells[pos].appendChild(t);
+    tokens.push(t);
+}
+
+// 4 tokens
+createToken("red", 4);
+createToken("blue", 210);
+createToken("green", 170);
+createToken("yellow", 50);
+
+
+   // GAME LOGIC
+
+dice.onclick = () => {
+    diceValue = Math.floor(Math.random()*6)+1;
+    dice.innerHTML = diceValue;
+};
+
+function moveToken(t){
+    if(diceValue === 0) return;
+    if(t.dataset.color !== tokenColors[turn]) return;
+
+    let newPos = Number(t.dataset.pos) + diceValue;
+    if(newPos > 224) newPos -= 224;
+
+    t.dataset.pos = newPos;
+    cells[newPos].appendChild(t);
+
+    nextTurn();
+}
+
+function nextTurn(){
+    turn = (turn+1) % 4;
+    diceValue = 0;
+    dice.innerHTML = "🎲";
+    turnTxt.innerHTML = `Turn: ${playerIcons[turn]}`;
+}
+</script>
+</body>
+</html>

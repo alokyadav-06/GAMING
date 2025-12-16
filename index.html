@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SABKHELOO - Ultimate Gaming Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #2f0a3a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(15, 15, 26, 0.9);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ff4655;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #0ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff4655;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff4655;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Home Section with Video Background */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #ff4655;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background-color: #0ff;
+            color: #0f0f1a;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #ff4655;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Cloud Gaming Section */
+        .cloud-gaming {
+            background-color: #1a1a2e;
+        }
+
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .article-card {
+            background-color: #252540;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .article-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .article-content {
+            padding: 20px;
+        }
+
+        .article-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #0ff;
+        }
+
+        .article-content p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Rating Section */
+        .rating-section {
+            background-color: #0f0f1a;
+            text-align: center;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #252540, #1a1a2e);
+            padding: 30px;
+            border-radius: 10px;
+            min-width: 200px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 40px;
+            color: #ff4655;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #ccc;
+            font-size: 18px;
+        }
+
+        .stars {
+            color: gold;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        /* Login Page */
+        .login-page {
+            display: none;
+            padding: 150px 5% 100px;
+            min-height: 100vh;
+            background-color: #1a1a2e;
+        }
+
+        .login-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background-color: #252540;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #ff4655;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #1a1a2e;
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: 2px solid #0ff;
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .login-options a {
+            color: #0ff;
+            text-decoration: none;
+        }
+
+        .login-options a:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff4655;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .login-button:hover {
+            background-color: #0ff;
+            color: #0f0f1a;
+        }
+
+        .create-account {
+            text-align: center;
+            margin-top: 20px;
+            color: #ccc;
+        }
+
+        .create-account a {
+            color: #0ff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .create-account a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #ff4655;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f0f1a;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid #252540;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            color: #ff4655;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            line-height: 1.6;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #0ff;
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #252540;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            .black1{
+                color: #0f0f1a;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">SAB<span>KHELOO</span></div>
+        <div class="nav-links">
+            <a href="#" class="nav-link" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="about">About Us</a>
+            
+            <a href="#" class="nav-link" data-page="login">Login</a>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <!-- Hero Section with Video Background -->
+        <section class="hero">
+            <video autoplay muted loop class="video-bg">
+                <source src="New folder\vedio1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-content">
+                <h1>Welcome to the Future of Gaming</h1>
+                <p class="black1">Experience next-level gaming with cutting-edge technology, stunning graphics, and immersive gameplay.</p>
+               <!-- <a href="#" class="cta-button">Play Game</a> -->
+               <!-- <a href="games.html" class="cta-button">Play Game</a> -->
+             <a href="#" id="playBtn" class="cta-button">Play Game</a>
+
+
+
+
+            </div>
+        </section>
+
+        <!-- Cloud Gaming Section -->
+        <section class="section cloud-gaming">
+            <h2 class="section-title">Cloud Gaming Revolution</h2>
+            <div class="articles">
+                <div class="article-card">
+                    <img src="New folder\photo-1.avif" alt="Cloud Gaming" class="article-img">
+                    <div class="article-content">
+                        <h3>What is Cloud Gaming?</h3>
+                        <p>Cloud gaming allows you to play video games without the need for expensive hardware. The games are run on remote servers and streamed directly to your device.</p>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <img src="New folder\photo-2 .avif" alt="Gaming Benefits" class="article-img">
+                    <div class="article-content">
+                        <h3>Benefits of Cloud Gaming</h3>
+                        <p>Access high-end games on any device, no downloads required, cross-platform compatibility, and always up-to-date game versions.</p>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <img src="New folder\photo-3.avif" alt="Future of Gaming" class="article-img">
+                    <div class="article-content">
+                        <h3>The Future is Here</h3>
+                        <p>With 5G technology and improved streaming capabilities, cloud gaming is set to revolutionize how we play and experience games.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rating Section -->
+        <section class="section rating-section">
+            <h2 class="section-title">Our Gaming Community</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>2.5M+</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3>4.8</h3>
+                    <div class="stars">★★★★★</div>
+                    <p>Average Rating</p>
+                </div>
+                <div class="stat-card">
+                    <h3>50+</h3>
+                    <p>Games Available</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="login-page page">
+        <div class="login-container">
+            <h2 class="login-title">Welcome Back, Gamer!</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address / Mobile No.</label>
+                    <input type="text" id="email" placeholder="Enter your email or mobile number">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <div class="login-options">
+                    <a href="#" id="forgot-password">Forgot Password?</a>
+                    <a href="#" id="create-account-link">Create Account</a>
+                </div>
+                <button type="submit" class="login-button" id="login-btn">Sign In</button>
+                <div class="error-message" id="error-msg">Enter the Email address, silly!</div>
+            </form>
+            <div class="create-account">
+                <p>Don't have an account? <a href="#" id="sign-up">Sign Up Now</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About SabKheloo</h3>
+                <p>SabKheloo is the ultimate gaming platform offering the latest games, cutting-edge technology, and an immersive gaming experience.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#">Home</a></p>
+                <p><a href="#">Games</a></p>
+                <p><a href="#">News</a></p>
+                <p><a href="#">Support</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <p><a href="#">Discord</a></p>
+                <p><a href="#">Twitter</a></p>
+                <p><a href="#">Instagram</a></p>
+                <p><a href="#">YouTube</a></p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 SabKheloo. All rights reserved.</p>
+        </div>
+        
+    </footer>
+    <script>
+// ---------- PAGE SWITCHING FROM NAVBAR ----------
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = this.getAttribute('data-page');
+
+        // Hide home + login
+        document.getElementById('home-page').style.display = 'none';
+        document.getElementById('login-page').style.display = 'none';
+
+        // Show selected
+        if (page === 'home') {
+            document.getElementById('home-page').style.display = 'block';
+        } else if (page === 'login') {
+            document.getElementById('login-page').style.display = 'block';
+        }
+    });
+});
+
+
+//  PLAY GAME BUTTON ACTION
+// ALWAYS show login first
+document.getElementById("playBtn").addEventListener("click", () => {
+    document.getElementById('home-page').style.display = 'none';
+    document.getElementById('login-page').style.display = 'block';
+});
+
+
+
+// LOGIN FORM FUNCTIONALITY 
+const loginForm = document.getElementById('login-form');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const errorMsg = document.getElementById('error-msg');
+
+loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (!emailInput.value.trim() || !passwordInput.value.trim()) {
+        errorMsg.innerText = "⚠ Please fill email and password!";
+        errorMsg.style.display = "block";
+        return;
+    }
+
+    errorMsg.style.display = "none";
+
+    // Login success → go to game page
+    alert('🔐 Login Successful!');
+    window.location.href = "games.html";
+});
+
+</script>
+
+
+    
+</body>
+</html>
